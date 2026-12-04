@@ -4,33 +4,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Divya &amp; Melvin — Wedding Invitation</title>
-  <meta name="description" content="You are invited to the engagement (21 January 2027) and wedding (30 January 2027) of Divya Mariya Thomas &amp; Melvin Jacob Cherian.">
+  <title>Melvin &amp; Divya — Wedding Invitation</title>
+  <meta name="description"
+    content="You are invited to the engagement (21 January 2027) and wedding (30 January 2027) of Melvin &amp; Divya.">
   <meta name="color-scheme" content="light">
 
   <!-- Social Media & Messaging Preview (WhatsApp Mobile & Desktop, Instagram, Facebook, iMessage) -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Divya &amp; Melvin Wedding">
-  <meta property="og:title" content="Divya &amp; Melvin — Wedding Invitation">
-  <meta property="og:description" content="We cordially invite your gracious presence and blessings on the engagement (21 January 2027) and wedding ceremony (30 January 2027) of Divya Mariya Thomas &amp; Melvin Jacob Cherian.">
-  <meta property="og:image" content="https://raw.githubusercontent.com/vsoftinvitations-ctrl/Divya-melvin/main/public/preview.jpg">
-  <meta property="og:image:url" content="https://raw.githubusercontent.com/vsoftinvitations-ctrl/Divya-melvin/main/public/preview.jpg">
-  <meta property="og:image:secure_url" content="https://raw.githubusercontent.com/vsoftinvitations-ctrl/Divya-melvin/main/public/preview.jpg">
+  <meta property="og:site_name" content="Melvin &amp; Divya Wedding">
+  <meta property="og:title" content="Melvin &amp; Divya — Wedding Invitation">
+  <meta property="og:description"
+    content="We cordially invite your gracious presence and blessings on the engagement (21 January 2027) and wedding ceremony (30 January 2027) of Melvin &amp; Divya.">
+  <meta property="og:image"
+    content="https://raw.githubusercontent.com/vsoftinvitations-ctrl/Divya-melvin/main/public/preview.jpg">
+  <meta property="og:image:url"
+    content="https://raw.githubusercontent.com/vsoftinvitations-ctrl/Divya-melvin/main/public/preview.jpg">
+  <meta property="og:image:secure_url"
+    content="https://raw.githubusercontent.com/vsoftinvitations-ctrl/Divya-melvin/main/public/preview.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1073">
   <meta property="og:image:height" content="1600">
-  <meta property="og:image:alt" content="Divya &amp; Melvin Wedding Invitation">
-  <meta itemprop="image" content="https://raw.githubusercontent.com/vsoftinvitations-ctrl/Divya-melvin/main/public/preview.jpg">
+  <meta property="og:image:alt" content="Melvin &amp; Divya Wedding Invitation">
+  <meta itemprop="image"
+    content="https://raw.githubusercontent.com/vsoftinvitations-ctrl/Divya-melvin/main/public/preview.jpg">
 
   <!-- Twitter / X Card Preview -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Divya &amp; Melvin — Wedding Invitation">
-  <meta name="twitter:description" content="We cordially invite your gracious presence and blessings on the engagement (21 January 2027) and wedding ceremony (30 January 2027) of Divya Mariya Thomas &amp; Melvin Jacob Cherian.">
-  <meta name="twitter:image" content="https://raw.githubusercontent.com/vsoftinvitations-ctrl/Divya-melvin/main/public/preview.jpg">
+  <meta name="twitter:title" content="Melvin &amp; Divya — Wedding Invitation">
+  <meta name="twitter:description"
+    content="We cordially invite your gracious presence and blessings on the engagement (21 January 2027) and wedding ceremony (30 January 2027) of Melvin &amp; Divya.">
+  <meta name="twitter:image"
+    content="https://raw.githubusercontent.com/vsoftinvitations-ctrl/Divya-melvin/main/public/preview.jpg">
 
   <!-- General / Fallback Preview & Favicon -->
-  <link rel="image_src" href="https://raw.githubusercontent.com/vsoftinvitations-ctrl/Divya-melvin/main/public/preview.jpg">
+  <link rel="image_src"
+    href="https://raw.githubusercontent.com/vsoftinvitations-ctrl/Divya-melvin/main/public/preview.jpg">
   <link rel="icon" type="image/jpeg" href="/preview.jpg">
+  <link rel="preload" as="image" href="/image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -353,6 +363,13 @@
         stroke-dashoffset: 0 !important;
         animation: none !important;
       }
+
+      .hw-word,
+      .hw-ref {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
     }
 
     .amp {
@@ -436,20 +453,35 @@
       -webkit-user-select: none;
     }
 
-    .hero-bg {
+    .hero-bg,
+    .hero-writing-bg {
       position: absolute;
       inset: -28px;
       background-size: cover;
       background-position: center 25%;
       background-repeat: no-repeat;
+      pointer-events: none;
+    }
+
+    .hero-bg {
       filter: blur(2.5px);
       transition: filter 1.2s ease;
-      pointer-events: none;
       z-index: 0;
+    }
+
+    .hero-writing-bg {
+      filter: blur(10px) brightness(0.76);
+      opacity: 0;
+      transition: opacity 1s ease;
+      z-index: 1;
     }
 
     #hero.writing-active .hero-bg {
       filter: blur(14px);
+    }
+
+    #hero.writing-active .hero-writing-bg {
+      opacity: 1;
     }
 
     .hero-initial,
@@ -479,27 +511,6 @@
       pointer-events: none;
     }
 
-    .hero-verse-wrap {
-      position: absolute;
-      bottom: calc(clamp(140px, 23svh, 210px) + env(safe-area-inset-bottom, 0px));
-      right: clamp(6px, 2vw, 24px);
-      width: fit-content;
-      max-width: calc(100vw - 16px);
-      padding: 12px 10px 12px 18px;
-      text-align: right;
-      z-index: 1;
-    }
-
-    .hero-verse-wrap::before {
-      content: "";
-      position: absolute;
-      inset: -20px -28px;
-      z-index: -1;
-      background: radial-gradient(ellipse closest-side at 50% 50%, rgba(15, 11, 8, 0.56) 0%, rgba(15, 11, 8, 0.34) 55%, rgba(15, 11, 8, 0) 100%);
-      filter: blur(18px);
-      pointer-events: none;
-    }
-
     .hero-cta {
       position: absolute;
       bottom: calc(clamp(32px, 8svh, 68px) + env(safe-area-inset-bottom, 0px));
@@ -524,48 +535,48 @@
       display: flex;
     }
 
-    .hero-verse {
-      font-family: 'Great Vibes', 'Alex Brush', cursive;
-      font-style: normal;
-      font-size: clamp(1.22rem, 5.4vw, 2.35rem);
+    .hero-writing-verse {
+      margin: 0 0 20px;
+      text-align: center;
+      max-width: 92vw;
+    }
+
+    .hw-quote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.18rem, 4.4vw, 1.55rem);
       font-weight: 400;
-      color: #fffdf9;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.92), 0 0 20px rgba(0, 0, 0, 0.75);
+      color: #fffaf0;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
       margin: 0 0 6px;
-      text-align: right;
-      line-height: 1.3;
-      white-space: nowrap;
+      line-height: 1.4;
     }
 
-    .hero-verse-ref {
+    .hw-word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+      transition-delay: calc(var(--wi) * 110ms);
+    }
+
+    .hw-ref {
       font-family: var(--sans);
-      font-size: clamp(0.68rem, 2.2vw, 0.78rem);
-      font-weight: 500;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      color: #f3dfb3;
-      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.88);
-      margin: 0;
-      text-align: right;
-    }
-
-    .hero-writing-label {
-      font-size: .7rem;
-      letter-spacing: .32em;
+      font-size: .68rem;
+      letter-spacing: .24em;
       text-transform: uppercase;
       color: var(--gold-soft);
       font-weight: 400;
-      margin: 0 0 16px;
-      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
+      margin: 0;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
       opacity: 0;
-      visibility: hidden;
-      transform: translateY(-10px);
-      transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s;
+      transform: translateY(6px);
+      transition: opacity 0.6s ease 0.9s, transform 0.6s ease 0.9s;
     }
 
-    .hero-writing.step-label .hero-writing-label {
+    .hero-writing.step-label .hw-word,
+    .hero-writing.step-label .hw-ref {
       opacity: 1;
-      visibility: visible;
       transform: translateY(0);
     }
 
@@ -685,12 +696,15 @@
     }
 
     @keyframes btnPulse {
-      0%, 100% {
+
+      0%,
+      100% {
         background: rgba(22, 16, 10, 0.42);
         box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35), 0 0 12px rgba(218, 165, 32, 0.22);
         border-color: rgba(212, 175, 55, 0.75);
         transform: scale(1);
       }
+
       50% {
         background: rgba(22, 16, 10, 0.56);
         box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45), 0 0 20px rgba(218, 165, 32, 0.45);
@@ -719,6 +733,7 @@
         opacity: 0;
         transform: translateY(-8px);
       }
+
       to {
         opacity: 1;
         transform: none;
@@ -730,6 +745,7 @@
         opacity: 0;
         transform: translateY(12px);
       }
+
       to {
         opacity: 1;
         transform: none;
@@ -952,7 +968,7 @@
       margin-top: 22px
     }
 
-    
+
     /* countdown */
     .countdown-wrap {
       display: flex;
@@ -1182,11 +1198,9 @@
       occasion: "Wedding",
       bride: "Divya",
       groom: "Melvin",
-      brideFull: "Divya Mariya Thomas",
-      groomFull: "Melvin Jacob Cherian",
-      monogram: "D • M",
-      footMono: "D & M",
-      short: "Divya & Melvin",
+      monogram: "M • D",
+      footMono: "M & D",
+      short: "Melvin & Divya",
       date: {
         full: "30 January 2027",
         day: "Saturday",
@@ -1208,11 +1222,12 @@
           map: "https://www.google.com/maps/search/?api=1&query=MDM+Jubilee+Hall+Thirumoolapuram+Thiruvalla"
         }
       },
-      verse: {
-        text: "The Lord hath made everything beautiful in His time.",
-        ref: "Psalms 3:11"
+      introVerse: {
+        text: "This is the LORD's doing; it is marvellous in our eyes.",
+        ref: "Psalm 118:23"
       },
-      invite: "We cordially invite your gracious presence and blessings on the auspicious occasion of the wedding ceremony of Divya &amp; Melvin.",
+      closingText: "With Love And Prayers, We Look Forward To Celebrating With You.",
+      invite: "We cordially invite your gracious presence and blessings on the auspicious occasion of the wedding ceremony of Melvin &amp; Divya.",
       families: [
         {
           title: "Bride's Parents",
@@ -1236,6 +1251,7 @@
     };
     const PHOTOS = {
       preloader: "/1.jpeg",
+      writingBg: "/image.png",
       main: "/2.jpeg",
       gallery1: "/3.jpeg",
       gallery2: "/2.jpeg"
@@ -1247,66 +1263,36 @@
     document.getElementById('app').innerHTML = `
 <section id="hero">
   <div class="hero-bg" aria-hidden="true" style="background-image: url('${PHOTOS.preloader}');"></div>
+  <div class="hero-writing-bg" aria-hidden="true" style="background-image: url('${PHOTOS.writingBg}');"></div>
   
   <div class="hero-initial" id="hero-initial">
-    <div class="hero-verse-wrap seq" style="--i:1">
-      <p class="hero-verse">“I have found the one my soul loves”</p>
-      <p class="hero-verse-ref">Song of Solomon 3:4</p>
-    </div>
     <div class="hero-cta">
-      <button type="button" class="btn btn-tap seq" style="--i:2" id="btn-open">Tap to Open</button>
+      <button type="button" class="btn btn-tap seq" style="--i:1" id="btn-open">Tap to Open</button>
     </div>
   </div>
 
   <div class="hero-writing" id="hero-writing" aria-hidden="true">
-    <p class="hero-writing-label">We are getting married</p>
-    <div class="intro-names hero-names" id="hero-names" aria-label="${W.short}">
-      <div class="script-line script-groom">
-        <span class="script-text">${W.bride}</span>
-        <span class="calligraphy-spark" aria-hidden="true"></span>
-      </div>
-      <div class="script-line script-amp" aria-hidden="true">
-        <span class="amp">&amp;</span>
-      </div>
-      <div class="script-line script-bride">
-        <span class="script-text">${W.groom}</span>
-        <span class="calligraphy-spark" aria-hidden="true"></span>
-      </div>
-      <div class="flourish-wrap" aria-hidden="true">
-        <svg class="calligraphy-flourish" viewBox="0 0 280 26" fill="none" preserveAspectRatio="none">
-          <path class="flourish-path" d="M14,14 C65,4 105,6 140,16 C175,24 215,10 266,8" stroke="url(#goldFlourishGradHero)" stroke-width="2.2" stroke-linecap="round" />
-          <defs>
-            <linearGradient id="goldFlourishGradHero" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="rgba(220, 201, 160, 0.2)" />
-              <stop offset="35%" stop-color="rgba(184, 152, 90, 0.95)" />
-              <stop offset="70%" stop-color="rgba(218, 165, 32, 0.95)" />
-              <stop offset="100%" stop-color="rgba(220, 201, 160, 0.2)" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-    </div>
-    <div class="hero-writing-date" id="hero-writing-date">
-      <div class="hwd-day">${D.day}</div>
-      <div class="hwd-date">${D.full}</div>
+    <div class="hero-writing-verse">
+      <p class="hw-quote">${'“I have found the one my soul loves”'.split(' ').map((w, i) => `<span class="hw-word" style="--wi:${i}">${w}</span>`).join(' ')}</p>
+      <p class="hw-ref">Song of Solomon 3:4</p>
     </div>
   </div>
 </section>
 
 <section id="intro">
-  <div class="cover r"><img src="${PHOTOS.main}" alt="${W.brideFull} and ${W.groomFull}" decoding="async"></div>
+  <div class="cover r"><img src="${PHOTOS.main}" alt="${W.groom} and ${W.bride}" decoding="async"></div>
   <div class="wrap">
     <p class="label r">We are getting married</p>
-    <h2 class="intro-names r" aria-label="${W.brideFull} &amp; ${W.groomFull}">
+    <h2 class="intro-names r" aria-label="${W.short}">
       <div class="script-line script-groom">
-        <span class="script-text">${W.bride}</span>
+        <span class="script-text">${W.groom}</span>
         <span class="calligraphy-spark" aria-hidden="true"></span>
       </div>
       <div class="script-line script-amp" aria-hidden="true">
         <span class="amp">&amp;</span>
       </div>
       <div class="script-line script-bride">
-        <span class="script-text">${W.groom}</span>
+        <span class="script-text">${W.bride}</span>
         <span class="calligraphy-spark" aria-hidden="true"></span>
       </div>
       <div class="flourish-wrap" aria-hidden="true">
@@ -1323,10 +1309,9 @@
         </svg>
       </div>
     </h2>
-    <p class="serif r" style="font-size:clamp(1.1rem,3.8vw,1.3rem);letter-spacing:.06em;margin-top:18px;color:var(--mute)">${W.brideFull} &amp; ${W.groomFull}</p>
     ${orn}
-    <p class="quote r">“${W.verse.text}”</p>
-    <p class="small r" style="margin-top:12px;letter-spacing:.16em;text-transform:uppercase">${W.verse.ref}</p>
+    <p class="quote r">“${W.introVerse.text}”</p>
+    <p class="small r" style="margin-top:12px;letter-spacing:.16em;text-transform:uppercase">${W.introVerse.ref}</p>
   </div>
 </section>
 
@@ -1406,8 +1391,8 @@
 
 <section><div class="wrap" style="max-width:560px">
   <div class="gal">
-    <div class="ph ga r"><img src="${PHOTOS.gallery1}" alt="${W.brideFull} and ${W.groomFull}" loading="lazy" decoding="async"></div>
-    <div class="ph gb r"><img src="${PHOTOS.gallery2}" alt="${W.brideFull} and ${W.groomFull}" loading="lazy" decoding="async"></div>
+    <div class="ph ga r"><img src="${PHOTOS.gallery1}" alt="${W.groom} and ${W.bride}" loading="lazy" decoding="async"></div>
+    <div class="ph gb r"><img src="${PHOTOS.gallery2}" alt="${W.groom} and ${W.bride}" loading="lazy" decoding="async"></div>
   </div>
 </div></section>
 
@@ -1420,9 +1405,7 @@
   <h2 class="names r" style="font-size:clamp(2.2rem,9vw,3.4rem)">${W.short}</h2>
   <p class="serif r" style="font-size:1.4rem;letter-spacing:.2em;margin-top:24px">${D.dots}</p>
   <div class="rule line-x r"></div>
-  <p class="quote r">“${W.verse.text}”</p>
-  <p class="small r" style="margin-top:10px;letter-spacing:.16em;text-transform:uppercase">${W.verse.ref}</p>
-  <p class="small r" style="margin-top:28px">With love and blessings</p>
+  <p class="quote r">${W.closingText}</p>
   ${orn}
 </div></section>`;
     function fam(f) {
@@ -1494,54 +1477,22 @@
         heroInitial.classList.add('hide');
       }
 
-      // 3. Reveal writing container and orchestrate strict chronological flow:
-      // Step 1: "We are getting married"
-      // Step 2: "Divya"
-      // Step 3: "&"
-      // Step 4: "Melvin"
-      // Step 5: Golden Flourish
-      // Step 6: "Thursday" & "21 January 2027"
-      // Step 7: Open invitation slowly
+      // 3. Reveal verse word-by-word, then open invitation slowly
       setTimeout(() => {
         if (heroInitial) heroInitial.style.display = 'none';
         if (heroWriting) {
           heroWriting.style.display = 'flex';
           void heroWriting.offsetWidth;
 
-          // Step 1: "We are getting married" fades down
+          // Step 1: Verse reveals word-by-word
           setTimeout(() => {
             heroWriting.classList.add('step-label');
           }, 150);
 
-          // Step 2: "Divya" writes in calligraphy
-          setTimeout(() => {
-            heroWriting.classList.add('step-bride');
-          }, 1000);
-
-          // Step 3: "&" reveals
-          setTimeout(() => {
-            heroWriting.classList.add('step-amp');
-          }, 2500);
-
-          // Step 4: "Melvin" writes in calligraphy
-          setTimeout(() => {
-            heroWriting.classList.add('step-groom');
-          }, 3100);
-
-          // Step 5: Golden flourish draws under names
-          setTimeout(() => {
-            heroWriting.classList.add('step-flourish');
-          }, 4600);
-
-          // Step 6: "Saturday" & "30 January 2027" rises into view
-          setTimeout(() => {
-            heroWriting.classList.add('step-date');
-          }, 5500);
-
-          // Step 7: Pause to appreciate completed view, then open invitation slowly
+          // Step 2: Pause to read, then open invitation slowly
           setTimeout(() => {
             openInviteSlowly();
-          }, 8200);
+          }, 3200);
         }
       }, 350);
     }

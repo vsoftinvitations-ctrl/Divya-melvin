@@ -1,3 +1,3 @@
-# Divya & Melvin — Wedding Invitation
+# Melvin & Divya — Wedding Invitation
 
-Digital engagement & wedding invitation for Divya Mariya Thomas & Melvin Jacob Cherian.
+Digital engagement & wedding invitation for Melvin & Divya.
