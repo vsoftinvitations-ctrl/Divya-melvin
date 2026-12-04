@@ -458,9 +458,35 @@
       position: absolute;
       inset: -28px;
       background-size: cover;
-      background-position: center 25%;
+      background-position: center 50%;
       background-repeat: no-repeat;
       pointer-events: none;
+    }
+
+    .hero-bg::before,
+    .hero-writing-bg::before {
+      content: none;
+    }
+
+    @media (min-aspect-ratio: 1/1) {
+      .hero-bg,
+      .hero-writing-bg {
+        background-size: contain;
+        background-position: center center;
+      }
+
+      .hero-bg::before,
+      .hero-writing-bg::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: inherit;
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+        filter: blur(26px) brightness(0.68);
+        z-index: -1;
+      }
     }
 
     .hero-bg {
@@ -470,6 +496,7 @@
     }
 
     .hero-writing-bg {
+      background-position: center 30%;
       filter: blur(10px) brightness(0.76);
       opacity: 0;
       transition: opacity 1s ease;
@@ -804,6 +831,7 @@
     }
 
     .cover {
+      position: relative;
       width: 100%;
       max-width: 640px;
       margin: 0 auto -44px;
@@ -813,12 +841,26 @@
       mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
     }
 
+    @media (min-width: 641px), (min-aspect-ratio: 1/1) {
+      .cover {
+        width: 100%;
+        max-width: none;
+        aspect-ratio: auto;
+        height: clamp(460px, 80svh, 920px);
+        margin: 0 auto -44px;
+      }
+
+      .cover img {
+        object-position: 50% 52%;
+      }
+    }
+
     .cover img {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 50% 28%;
+      object-position: 50% 50%;
       transform: scale(1.03);
       transition: transform 2.6s ease;
     }
@@ -837,7 +879,8 @@
     /* gallery */
     .gal {
       position: relative;
-      max-width: 500px;
+      width: 100%;
+      max-width: min(500px, 88vw);
       margin: 0 auto;
       padding-bottom: 26%;
       text-align: left
@@ -866,11 +909,11 @@
 
     .ga {
       width: 80%;
-      aspect-ratio: 4/5
+      aspect-ratio: 3/4
     }
 
     .ga img {
-      object-position: 50% 28%
+      object-position: 50% 45%
     }
 
     .gb {
@@ -879,11 +922,11 @@
       bottom: 0;
       width: 54%;
       aspect-ratio: 3/4;
-      border: 6px solid var(--ivory)
+      border: clamp(4px, 1.2vw, 6px) solid var(--cream)
     }
 
     .gb img {
-      object-position: 50% 36%
+      object-position: 50% 50%
     }
 
     @media(prefers-reduced-motion:reduce) {
@@ -1207,7 +1250,13 @@
         num: "30",
         month: "January 2027",
         dots: "30 • 01 • 2027",
-        dotted: "30.01.2027"
+        dotted: "30.01.2027",
+        time: "10:30 AM",
+        venue: {
+          name: "Vijaya International Convention Centre",
+          place: "Thiruvalla",
+          map: "https://www.google.com/maps/search/?api=1&query=Vijaya+International+Convention+Centre+Thiruvalla"
+        }
       },
       engagement: {
         title: "Engagement",
@@ -1228,19 +1277,21 @@
       },
       closingText: "With Love And Prayers, We Look Forward To Celebrating With You.",
       invite: "We cordially invite your gracious presence and blessings on the auspicious occasion of the wedding ceremony of Melvin &amp; Divya.",
-      families: [
+      couples: [
         {
-          title: "Bride's Parents",
-          names: "Thomas Varghese &amp; Sunu Thomas",
+          title: "Bride",
+          names: "Ms. Divya Mariya Thomas",
           lines: [
+            "D/o.Thomas Varghese &amp; Sunu Thomas",
             "Muthuthottathil House",
             "Bethany Road, Thiruvalla"
           ]
         },
         {
-          title: "Groom's Parents",
-          names: "Saji M. Jacob &amp; Mariamma Verghis",
+          title: "Groom",
+          names: "Mr. Melvin Jacob Cherian",
           lines: [
+            "S/o.Saji M. Jacob &amp; Mariamma Verghis",
             "Mozhacherry House",
             "Muttar, Alleppey"
           ]
@@ -1259,7 +1310,21 @@
     /* ===== Render ===== */
     const orn = '<svg class="orn r" viewBox="0 0 150 18" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 9h55M95 9h55"/><circle cx="75" cy="9" r="4"/><circle cx="65" cy="9" r="2.5"/><circle cx="85" cy="9" r="2.5"/></svg>';
     const pin = '<svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>';
-    const D = W.date, E = W.engagement, V = E.venue;
+    const D = W.date, E = W.engagement, EV = E.venue, WV = D.venue;
+    function mapBtn(url) {
+      return `<div class="r" style="margin-top:22px">
+    <a href="${url}" target="_blank" rel="noopener noreferrer" class="btn btn-map">
+      <svg class="btn-map-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/>
+        <circle cx="12" cy="9.5" r="2.5"/>
+      </svg>
+      <span>Open in Google Maps</span>
+      <svg class="btn-map-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M4 12L12 4M12 4H6M12 4V10"/>
+      </svg>
+    </a>
+  </div>`;
+    }
     document.getElementById('app').innerHTML = `
 <section id="hero">
   <div class="hero-bg" aria-hidden="true" style="background-image: url('${PHOTOS.preloader}');"></div>
@@ -1315,21 +1380,36 @@
   </div>
 </section>
 
-<section class="alt"><div class="wrap">
+<section class="alt"><div class="wrap" style="max-width:900px">
+  <p class="label r">Happy couple</p>
+  <div class="fam">
+    ${fam(W.couples[0])}
+    <div class="sep line-x"></div>
+    ${fam(W.couples[1])}
+  </div>
+</div></section>
+
+<section><div class="wrap">
   <p class="label r">${E.title}</p>
   <div class="daynum r">${E.num}</div>
   <div class="month r">${E.month.toUpperCase()}</div>
   <div class="day r" style="margin-top:10px">${E.day}</div>
   <div class="rule line-x r"></div>
   <div class="time r">${E.time}</div>
+  <div class="r" style="margin-top:28px">${pin}</div>
+  <h3 class="big r" style="font-size:clamp(1.65rem,5vw,2.2rem)">${EV.name}</h3>
+  <p class="small r" style="margin-top:8px;font-size:1rem">${EV.place}</p>
+  <p class="label r" style="margin-top:24px;margin-bottom:0">Location</p>
+  ${mapBtn(EV.map)}
 </div></section>
 
-<section><div class="wrap">
-  <p class="label r">The wedding day</p>
+<section class="alt"><div class="wrap">
+  <p class="label r">The Holy Matrimony</p>
   <div class="daynum r">${D.num}</div>
   <div class="month r">${D.month.toUpperCase()}</div>
   <div class="day r" style="margin-top:10px">${D.day}</div>
   <div class="rule line-x r"></div>
+  <div class="time r">${D.time}</div>
   <div class="countdown-wrap r">
     <div class="countdown-grid" id="countdown" aria-label="Wedding Countdown">
       <div class="countdown-item">
@@ -1353,25 +1433,11 @@
       </div>
     </div>
   </div>
-</div></section>
-
-<section class="alt"><div class="wrap">
-  <p class="label r">Location</p>
-  <div class="r">${pin}</div>
-  <h2 class="big r">${V.name}</h2>
-  <p class="small r" style="margin-top:10px;font-size:1rem">${V.place}</p>
-  <div class="r" style="margin-top:28px">
-    <a href="${V.map}" target="_blank" rel="noopener noreferrer" class="btn btn-map">
-      <svg class="btn-map-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/>
-        <circle cx="12" cy="9.5" r="2.5"/>
-      </svg>
-      <span>Open in Google Maps</span>
-      <svg class="btn-map-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <path d="M4 12L12 4M12 4H6M12 4V10"/>
-      </svg>
-    </a>
-  </div>
+  <div class="r" style="margin-top:34px">${pin}</div>
+  <h3 class="big r" style="font-size:clamp(1.65rem,5vw,2.2rem)">${WV.name}</h3>
+  <p class="small r" style="margin-top:8px;font-size:1rem">${WV.place}</p>
+  <p class="label r" style="margin-top:24px;margin-bottom:0">Location</p>
+  ${mapBtn(WV.map)}
 </div></section>
 
 <section><div class="wrap">
@@ -1380,23 +1446,14 @@
   ${orn}
 </div></section>
 
-<section class="alt"><div class="wrap" style="max-width:900px">
-  <p class="label r">With the blessings of our parents</p>
-  <div class="fam">
-    ${W.families[0] ? fam(W.families[0]) : ''}
-    <div class="sep line-x"></div>
-    ${fam(W.families[1])}
-  </div>
-</div></section>
-
-<section><div class="wrap" style="max-width:560px">
+<section class="alt"><div class="wrap" style="max-width:560px">
   <div class="gal">
     <div class="ph ga r"><img src="${PHOTOS.gallery1}" alt="${W.groom} and ${W.bride}" loading="lazy" decoding="async"></div>
     <div class="ph gb r"><img src="${PHOTOS.gallery2}" alt="${W.groom} and ${W.bride}" loading="lazy" decoding="async"></div>
   </div>
 </div></section>
 
-<section class="alt"><div class="wrap">
+<section><div class="wrap">
   <p class="label r">${W.wishesLabel}</p>
   <div class="comp r">${W.wishes.map(n => `<span>${n}</span>`).join('')}</div>
 </div></section>
@@ -1418,7 +1475,7 @@
     document.getElementById('fdate').textContent = D.dotted;
 
     /* ===== Live Wedding Countdown Timer ===== */
-    const targetDate = new Date('2027-01-30T00:00:00+05:30').getTime();
+    const targetDate = new Date('2027-01-30T10:30:00+05:30').getTime();
     function updateCountdown() {
       const now = Date.now();
       const diff = targetDate - now;
