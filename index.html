@@ -1206,7 +1206,70 @@
       letter-spacing: .2em
     }
 
+    /* falling red rose petals inside invitation only */
+    .rose-petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 10;
+      opacity: 0;
+      transition: opacity 1.6s ease;
+    }
+
+    .rose-petals.in {
+      opacity: 1;
+    }
+
+    .rose-petal {
+      position: absolute;
+      top: -8vh;
+      width: var(--size, 12px);
+      height: calc(var(--size, 12px) * 1.25);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: petalFall var(--dur, 24s) linear var(--delay, 0s) infinite;
+    }
+
+    .rose-petal svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 2px 3px rgba(60, 8, 16, 0.18));
+      animation: petalSway var(--sway-dur, 6s) ease-in-out var(--sway-delay, 0s) infinite alternate;
+    }
+
+    @keyframes petalFall {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(var(--r0, 0deg));
+        opacity: 0;
+      }
+      8% {
+        opacity: var(--op, 0.78);
+      }
+      90% {
+        opacity: var(--op, 0.78);
+      }
+      100% {
+        transform: translate3d(var(--drift, 40px), 115vh, 0) rotate(var(--r1, 240deg));
+        opacity: 0;
+      }
+    }
+
+    @keyframes petalSway {
+      0% {
+        transform: translateX(calc(var(--sway, 18px) * -1)) rotateY(0deg) rotateX(0deg);
+      }
+      100% {
+        transform: translateX(var(--sway, 18px)) rotateY(42deg) rotateX(24deg);
+      }
+    }
+
     @media(prefers-reduced-motion:reduce) {
+
+      .rose-petals {
+        display: none;
+      }
 
       .seq,
       .r,
@@ -1230,6 +1293,7 @@
     <source src="song.mp3" type="audio/mpeg">
   </audio>
   <main id="app"></main>
+  <div class="rose-petals" id="rose-petals" aria-hidden="true"></div>
   <footer class="foot">
     <div class="serif" id="fmono"></div>
     <div class="small" style="margin-top:8px" id="fdate"></div>
@@ -1561,6 +1625,9 @@
       const hero = document.getElementById('hero');
       if (hero) hero.classList.add('leaving');
 
+      const petals = document.getElementById('rose-petals');
+      if (petals) petals.classList.add('in');
+
       document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
       scrollTo(0, 0);
@@ -1638,6 +1705,44 @@
         });
       }
     }
+
+    /* ===== Falling Red Rose Petals Inside Invitation ===== */
+    (function initRosePetals() {
+      const container = document.getElementById('rose-petals');
+      if (!container) return;
+      const colors = ['#9e1125', '#b81830', '#c9243d', '#840d1e', '#d13049'];
+      const count = window.innerWidth < 640 ? 13 : 15;
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'rose-petal';
+        const size = (9 + Math.random() * 5).toFixed(1);
+        const dur = (22 + Math.random() * 10).toFixed(2);
+        const delay = (-Math.random() * 28).toFixed(2);
+        const drift = ((Math.random() - 0.5) * 80).toFixed(0);
+        const sway = (12 + Math.random() * 12).toFixed(0);
+        const swayDur = (5.5 + Math.random() * 3).toFixed(2);
+        const swayDelay = (-Math.random() * 4).toFixed(2);
+        const r0 = (Math.random() * 360).toFixed(0);
+        const r1 = (Number(r0) + (Math.random() > 0.5 ? 1 : -1) * (160 + Math.random() * 180)).toFixed(0);
+        const op = (0.62 + Math.random() * 0.24).toFixed(2);
+        const color = colors[i % colors.length];
+        el.style.left = (Math.random() * 98).toFixed(2) + '%';
+        el.style.setProperty('--size', size + 'px');
+        el.style.setProperty('--dur', dur + 's');
+        el.style.setProperty('--delay', delay + 's');
+        el.style.setProperty('--drift', drift + 'px');
+        el.style.setProperty('--sway', sway + 'px');
+        el.style.setProperty('--sway-dur', swayDur + 's');
+        el.style.setProperty('--sway-delay', swayDelay + 's');
+        el.style.setProperty('--r0', r0 + 'deg');
+        el.style.setProperty('--r1', r1 + 'deg');
+        el.style.setProperty('--op', op);
+        el.innerHTML = `<svg viewBox="0 0 24 24" fill="none"><path d="M12.5 2C17.5 3.2 21 8.2 19.8 14.2C18.8 19.2 14.8 22 10.8 21.8C6.6 21.6 3.2 17.8 4 12C4.8 6.4 8.4 2.8 12.5 2Z" fill="${color}"/><path d="M12.2 3.8C9.2 6.8 7.5 11.4 8.2 16.5C8.6 18.6 9.8 20.2 11.2 20.8C8.2 20 6 16.8 6.4 12.4C6.8 8.2 9.1 5.2 12.2 3.8Z" fill="rgba(255,205,215,0.22)"/></svg>`;
+        frag.appendChild(el);
+      }
+      container.appendChild(frag);
+    })();
   </script>
 </body>
 
