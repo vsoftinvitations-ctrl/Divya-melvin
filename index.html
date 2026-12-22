@@ -1207,6 +1207,89 @@
       border-left: 1px solid var(--gold-soft)
     }
 
+    /* heartfelt wishes */
+    .wishes-grid {
+      display: grid;
+      gap: 28px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    @media(min-width:760px) {
+      .wishes-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+        align-items: stretch;
+      }
+    }
+
+    .wish-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        linear-gradient(180deg, rgba(244, 246, 240, 0.24), rgba(244, 246, 240, 0.16)),
+        url('/wishes-bg.png') center / cover no-repeat;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 16px;
+      padding: clamp(34px, 6vw, 48px) clamp(24px, 5vw, 38px);
+      box-shadow: 0 12px 32px rgba(24, 34, 20, 0.24);
+      text-align: center;
+    }
+
+    .wish-role {
+      font-size: .7rem;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: #34422c;
+      font-weight: 500;
+      margin: 0 0 18px;
+    }
+
+    .wish-msg {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.06rem, 3.6vw, 1.22rem);
+      line-height: 1.72;
+      color: #222c1c;
+      margin: 0 0 14px;
+    }
+
+    .wish-msg:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .wish-foot {
+      margin-top: 22px;
+    }
+
+    .wish-rule {
+      width: 36px;
+      height: 1px;
+      background: rgba(34, 44, 28, 0.34);
+      margin: 0 auto 16px;
+    }
+
+    .wish-signoff {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.02rem;
+      color: #34422c;
+      margin: 0 0 6px;
+    }
+
+    .wish-author {
+      font-family: var(--sans);
+      font-size: .76rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: #222c1c;
+      font-weight: 500;
+      margin: 0;
+    }
+
     .foot {
       padding: 48px 24px 56px;
       text-align: center;
@@ -1284,6 +1367,10 @@
         display: none;
       }
 
+      .scroll-cue svg {
+        animation: none;
+      }
+
       .seq,
       .r,
       .line-x {
@@ -1297,6 +1384,69 @@
         scroll-behavior: auto
       }
     }
+
+    /* scroll down indicator (appears inside after preloader closes, hides on scroll) */
+    .scroll-cue {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 12px);
+      z-index: 15;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 8px 16px 6px;
+      border-radius: 999px;
+      background: rgba(34, 44, 28, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      box-shadow: 0 6px 20px rgba(20, 28, 16, 0.24);
+      color: #ffffff;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .65s ease, transform .65s ease, visibility .65s;
+    }
+
+    .scroll-cue.in {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+
+    .scroll-cue.hide {
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, 12px);
+    }
+
+    .scroll-cue span {
+      font-family: var(--sans);
+      font-size: .58rem;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .scroll-cue svg {
+      width: 16px;
+      height: 16px;
+      animation: scrollFloat 1.7s ease-in-out infinite;
+    }
+
+    @keyframes scrollFloat {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(4px);
+      }
+    }
   </style>
 </head>
 
@@ -1307,6 +1457,12 @@
   </audio>
   <main id="app"></main>
   <div class="rose-petals" id="rose-petals" aria-hidden="true"></div>
+  <div class="scroll-cue" id="scroll-cue" aria-hidden="true">
+    <span>Scroll</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 9l6 6 6-6" />
+    </svg>
+  </div>
   <footer class="foot">
     <div class="serif" id="fmono"></div>
     <div class="small" style="margin-top:8px" id="fdate"></div>
@@ -1356,8 +1512,8 @@
       invite: "Together with our families, we cordially invite your gracious presence and blessings on the auspicious occasion celebrating Melvin &amp; Divya.",
       couples: [
         {
-          title: "Bride",
-          names: "Ms. Divya Mariya Thomas",
+          title: "The Bride",
+          names: "Divya Mariya Thomas",
           lines: [
             "D/o Mr. Thomas Varghese &amp; Mrs. Sunu Thomas",
             "Muthuthottathil House",
@@ -1365,8 +1521,8 @@
           ]
         },
         {
-          title: "Groom",
-          names: "Mr. Melvin Jacob Cherian",
+          title: "The Groom",
+          names: "Melvin Jacob Cherian",
           lines: [
             "S/o Mr. Saji M. Jacob &amp; Mrs. Mariamma Verghis",
             "Mozhacherry House",
@@ -1375,7 +1531,27 @@
         }
       ],
       wishesLabel: "Sharing the happiness",
-      wishes: ["Prince Joseph &amp; Diya Prince"]
+      wishes: ["Prince Joseph &amp; Diya Prince"],
+      heartfeltTitle: "Heartfelt Wishes",
+      heartfeltWishes: [
+        {
+          role: "Bride's Sister",
+          paragraphs: [
+            "“To my little princess and her Prince",
+            "you’ll always be my little girl and a forever piece of my heart. Watching you begin this beautiful journey fills me with joy. May you both grow together in love, friendship, happiness and God’s abundant grace.",
+            "Melvin, I’m so happy to be gaining a little brother in you. You’ve already found a special place in our family and in our hearts.”"
+          ],
+          signoff: "Love you both always",
+          author: "DIYA ELSA THOMAS"
+        },
+        {
+          role: "Groom's Brother",
+          paragraphs: [
+            "“To my brother and his forever person<br>may your life together be filled with the same love and warmth you bring to all of us. Thank you, chechi, for making him smile the way you do. I am so happy for you both, always.”"
+          ],
+          author: "NOEL V JACOB"
+        }
+      ]
     };
     const PHOTOS = {
       preloader: "/1.jpeg",
@@ -1535,6 +1711,13 @@
   <div class="comp r">${W.wishes.map(n => `<span>${n}</span>`).join('')}</div>
 </div></section>
 
+<section class="alt"><div class="wrap" style="max-width:920px">
+  <p class="label r">${W.heartfeltTitle}</p>
+  <div class="wishes-grid">
+    ${W.heartfeltWishes.map(heartfeltWish).join('')}
+  </div>
+</div></section>
+
 <section style="background:linear-gradient(180deg,var(--ivory),var(--blush) 55%,var(--ivory));padding-block:clamp(100px,22vw,200px)"><div class="wrap">
   <h2 class="names r" style="font-size:clamp(2.2rem,9vw,3.4rem)">${W.short}</h2>
   <p class="serif r" style="font-size:1.4rem;letter-spacing:.2em;margin-top:24px">${D.dots}</p>
@@ -1547,6 +1730,18 @@
   <p class="label">${f.title}</p>
   <h3>${f.names}</h3>
   <p>${f.lines.join('<br>')}</p>
+</div>` }
+    function heartfeltWish(w) {
+      return `<div class="wish-card r">
+  <div>
+    <p class="wish-role">${w.role}</p>
+    ${w.paragraphs.map(p => `<p class="wish-msg">${p}</p>`).join('')}
+  </div>
+  <div class="wish-foot">
+    <div class="wish-rule"></div>
+    ${w.signoff ? `<p class="wish-signoff">${w.signoff}</p>` : ''}
+    <p class="wish-author">${w.author}</p>
+  </div>
 </div>` }
     document.getElementById('fmono').textContent = W.footMono;
     document.getElementById('fdate').textContent = D.dotted;
@@ -1646,6 +1841,24 @@
       scrollTo(0, 0);
 
       document.querySelectorAll('.r').forEach(el => io.observe(el));
+
+      const scrollCue = document.getElementById('scroll-cue');
+      if (scrollCue) {
+        let cueDismissed = false;
+        const hideCueOnScroll = () => {
+          if (cueDismissed || window.scrollY <= 36) return;
+          cueDismissed = true;
+          scrollCue.classList.remove('in');
+          scrollCue.classList.add('hide');
+          window.removeEventListener('scroll', hideCueOnScroll);
+        };
+        window.addEventListener('scroll', hideCueOnScroll, { passive: true });
+        setTimeout(() => {
+          if (!cueDismissed && window.scrollY <= 36) {
+            scrollCue.classList.add('in');
+          }
+        }, 900);
+      }
 
       setTimeout(() => {
         const inames = document.querySelector('#intro .intro-names');
